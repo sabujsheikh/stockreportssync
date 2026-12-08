@@ -1,0 +1,1266 @@
+# MIRAGE ERP — OWNER EXECUTIVE DASHBOARD REDESIGN
+
+Redesign the existing Owner Dashboard into a comprehensive, enterprise-grade Executive Business Dashboard for Mirage Perfumes.
+
+This is an owner-facing business intelligence and decision-making workspace, not a normal employee dashboard or a collection of decorative statistics.
+
+The Owner must be able to understand the complete business position from one place:
+
+- Financial performance and profitability
+- Retail and wholesale sales
+- Customer receivables and credit exposure
+- Supplier payables and purchase commitments
+- Cash, bank and MFS balances
+- Courier COD collections and payout reconciliation
+- Inventory valuation and stock risks
+- Imported inventory and foreign currency exposure
+- Operating expenses and business costs
+- Customer and supplier concentration
+- Operational exceptions requiring attention
+
+Use professional enterprise reporting principles found in Microsoft Dynamics 365 Finance, Business Central, SAP Business One, Oracle NetSuite, Odoo and Infor distribution systems.
+
+IMPORTANT: Inspect the existing ERP implementation before changing anything. Extend the existing dashboard architecture and reuse existing business modules. Do not create a parallel accounting system, duplicate financial calculations, or introduce fictional data.
+
+---
+
+# PART 1 — OWNER EXPERIENCE AND DASHBOARD STRUCTURE
+
+## 1. Dedicated Owner Overview
+
+The redesigned dashboard should be specifically accessible to the Owner role.
+
+- Use the existing authentication and role architecture.
+- Do not expose owner-level financial information to ordinary employees.
+- Enforce owner-only financial data access in the backend, not merely through frontend visibility.
+- Preserve existing employee dashboards and their existing access permissions.
+- Make the interface desktop-first, while remaining responsive on tablets and smartphones.
+
+Create a dedicated Owner Overview with a clean, full-width working area.
+
+The dashboard must feel like a professional enterprise management system: information-rich, structured, readable and easy to navigate.
+
+Do not turn the dashboard into one excessively long page filled with equally important-looking cards.
+
+Use a hierarchy:
+1. Immediate business alerts.
+2. Executive financial KPIs.
+3. Cash and working-capital position.
+4. Sales and profitability.
+5. Customer credit and supplier obligations.
+6. Courier and logistics.
+7. Purchasing and inventory.
+8. Customer, supplier and product intelligence.
+9. Accounting data integrity.
+
+Use compact expandable sections or clear navigation anchors for deeper analysis. The first screen should communicate the most important business conditions without requiring excessive scrolling.
+
+## 2. Date and Period Controls
+
+Remove the current hard-coded dashboard period configuration and replace it with a real date-filtering system.
+
+Use these period options:
+
+- Today
+- Yesterday
+- Last 7 Days
+- Last 30 Days
+- This Month
+- Last Month
+- Quarter to Date
+- Year to Date
+- Custom Date Range
+
+Default selection: This Month.
+
+Show comparison against the equivalent previous period. For example, compare month-to-date against the same elapsed number of days in the previous month.
+
+Where historical records permit, also show year-over-year comparisons.
+
+### Important distinction: Period data versus balance data
+
+The date selector must only affect period-based figures such as:
+
+- Net sales
+- Gross profit
+- Net profit
+- Orders
+- Purchases
+- Expenses
+- Customer collections
+- Courier settlements during the period
+
+The date selector must NOT arbitrarily change current balances such as:
+
+- Cash and bank balances
+- Customer outstanding receivables
+- Supplier outstanding payables
+- Customer advances
+- Supplier advances
+- Courier clearing balances
+- Inventory valuation
+- Outstanding purchase commitments
+
+All balance-based KPIs must be shown as an as-of snapshot, with a visible timestamp.
+
+For example:
+
+"Balance as of 7 Dec 2026, 5:30 PM"
+
+Historical balance snapshots can be available through detailed financial reports where supported.
+
+### All-Time Decision
+
+Do not make All Time the default dashboard filter or a primary KPI period.
+
+Cumulative all-time sales and revenue can hide current business performance and create misleading comparisons.
+
+Instead:
+
+- Keep lifetime sales and lifetime orders available in deeper historical analytics.
+- Keep customer lifetime spending in Customer Intelligence.
+- Allow a since-inception option in Sales Analytics.
+- Do not use All Time as a normal comparison period for DSO, DIO, DPO, cash flow, receivables aging or profit margins.
+- Never apply a period selector to point-in-time financial balances.
+
+The Owner Dashboard should primarily answer what is happening now and how the selected business period performed.
+
+---
+
+# PART 2 — OWNER ACTION CENTER
+
+Place the Action Center at the very top, immediately below the dashboard heading and date controls.
+
+The owner should see what needs attention before examining charts.
+
+Create a prioritized list of actionable exceptions, including:
+
+### Financial exceptions
+- Overdue customer invoices.
+- Customers exceeding their credit limits.
+- Supplier invoices due within 7 and 30 days.
+- Overdue supplier payments.
+- Unapplied customer advances.
+- Supplier advances awaiting settlement or goods receipt.
+- Courier settlements past their expected settlement date.
+- Courier payout mismatches.
+- Unreconciled bank and MFS transactions.
+- Cash counter closing discrepancies.
+- Unposted or incomplete financial transactions.
+
+### Operational exceptions
+- Orders awaiting packing.
+- Orders awaiting dispatch beyond the expected time.
+- Delayed courier shipments.
+- Failed delivery attempts.
+- RTO orders.
+- Products below reorder level.
+- Out-of-stock products.
+- Near-expiry inventory.
+- Damaged or unexplained inventory shortages.
+- Purchase orders awaiting receipt.
+- Import shipments delayed in transit.
+
+Every alert must display:
+
+- Severity.
+- Affected amount or record count.
+- Relevant date or overdue duration.
+- Responsible department or person, where known.
+- A direct link to the corresponding ERP screen.
+
+Separate critical, warning and informational notifications.
+
+Do not generate false alerts from incomplete data. If the underlying tracking or due-date information is unavailable, show that the relevant monitoring is not configured.
+
+The Action Center must always reflect current operational exceptions, regardless of the selected sales reporting period.
+
+---
+
+# PART 3 — EXECUTIVE FINANCIAL PERFORMANCE
+
+Create a clean primary KPI section with four to six important performance indicators.
+
+Use real, accounting-backed figures.
+
+### Primary KPIs
+
+1. Net Sales
+   - Revenue excluding applicable output VAT.
+   - After discounts, approved returns and credit notes.
+   - Clearly state the calculation basis.
+
+2. Gross Profit
+   - Net sales less recognized cost of goods sold.
+   - Show gross margin percentage.
+
+3. Operating Profit
+   - Gross profit less properly classified operating expenses.
+   - Show operating margin.
+   - Only display when expense classification and posting are sufficiently complete.
+
+4. Net Profit
+   - Use the actual approved Profit & Loss calculation.
+   - Do not label an estimated operating profit as net profit.
+
+5. Total Orders
+   - Number of qualifying orders in the selected period.
+   - Exclude cancelled orders from completed sales metrics.
+   - Show retail and wholesale breakdown.
+
+6. Average Order Value
+   - Show net sales divided by qualifying orders.
+   - State the calculation basis.
+
+Each KPI should include:
+- Actual value.
+- Comparison with previous equivalent period.
+- Percentage change where meaningful.
+- A small trend indicator.
+- A tooltip or information icon explaining its formula.
+- A clickable destination for detailed analysis.
+
+Avoid showing arbitrary percentages when the comparison period has zero or insufficient data.
+
+# PART 4 — BUSINESS FINANCIAL POSITION
+
+Create a separate section titled "Financial Position".
+
+This is a point-in-time view, not a date-filtered sales report.
+
+Display:
+
+### Available Cash and Bank
+
+Show real account balances from the existing Payment Accounts and General Ledger architecture:
+
+- Cash in hand.
+- Bank accounts.
+- bKash merchant accounts.
+- Nagad merchant accounts.
+- Other configured payment accounts.
+
+Allow the Owner to view balances by account and currency.
+
+Use reconciled and confirmed account balances. Distinguish physical cash awaiting closing or deposit from verified account balances.
+
+Do not add customer receivables or courier COD pending to available cash.
+
+### Current Assets and Liabilities
+
+Display separate cards for:
+
+- Customer Trade Receivables.
+- Courier Receivable / COD Clearing.
+- Supplier Advances.
+- Other verified current assets.
+- Supplier Trade Payables.
+- Customer Advances / Unapplied Advances.
+- VAT and Tax Payable.
+- Other verified current liabilities.
+
+Never combine customer A/R, courier COD clearing and supplier A/P into one unexplained balance.
+
+Customer advances and supplier advances must not be treated as ordinary receivables or payables.
+
+Create clear drill-down links to the relevant ledger, partner account or reconciliation screen.
+
+# PART 5 — RETAIL AND WHOLESALE BUSINESS ANALYTICS
+
+Wholesale is an important part of Mirage's business. Give it equal importance alongside retail.
+
+IMPORTANT DATA MODEL DISTINCTION:
+
+The existing ERP already has separate fields:
+
+- Order Channel: Walk-in and Messenger.
+- Sale Type: Retail and Wholesale.
+
+Do not incorrectly introduce Wholesale as another sales channel.
+
+### Sales Channel Analysis
+
+Currently support:
+- Walk-in
+- Messenger
+
+Allow future channels to be added when actual integrations and order-source tracking are implemented.
+
+Create a channel performance donut chart showing:
+
+- Net sales amount.
+- Percentage contribution.
+- Number of orders.
+- Average order value.
+- Gross profit where reliable.
+
+### Retail versus Wholesale Analysis
+
+Create a separate donut chart for:
+
+- Retail Sales
+- Wholesale Sales
+
+Display:
+- Revenue contribution.
+- Order count.
+- Average order value.
+- Gross profit.
+- Gross margin.
+- Discount rate.
+- Return rate.
+- Outstanding customer credit.
+- Collection performance.
+
+Also provide a cross-analysis table:
+
+| Sales Channel | Retail Sales | Wholesale Sales | Total |
+| Walk-in | Actual data | Actual data | Actual data |
+| Messenger | Actual data | Actual data | Actual data |
+
+A Messenger-originated wholesale order must remain classified as Messenger channel and Wholesale sale type.
+
+### Wholesale Profitability
+
+Provide a dedicated wholesale performance view.
+
+Include:
+- Wholesale net sales.
+- Wholesale gross profit.
+- Average wholesale margin.
+- Top wholesale customers.
+- Customer concentration.
+- Credit exposure per customer.
+- Customer credit-limit utilization.
+- Outstanding wholesale receivables.
+- Collection delays.
+- Returns and discounts.
+- Salesperson or account-manager performance, when reliably tracked.
+
+Do not calculate risk-adjusted wholesale profitability unless credit carrying costs and bad-debt provisions are actually available.
+
+### Retail Performance
+
+Include:
+- Retail net sales.
+- Retail gross profit.
+- Walk-in performance.
+- Messenger retail performance.
+- Membership sales where available.
+- Returning customer contribution.
+- Top-selling retail products.
+
+---
+
+# PART 6 — CUSTOMER RECEIVABLES AND CREDIT CONTROL
+
+This is a high-priority section because Mirage has wholesale customers who purchase on credit.
+
+Create a dedicated Customer Receivables & Credit Management section.
+
+### Summary KPIs
+
+- Total Trade Receivables.
+- Total Overdue Receivables.
+- Due Within 7 Days.
+- Due Within 30 Days.
+- Customers Over Credit Limit.
+- Unapplied Customer Advances.
+
+### Aging Analysis
+
+Use invoice-level outstanding balances and actual due dates.
+
+Display:
+
+- Not Yet Due.
+- 1–30 Days Overdue.
+- 31–60 Days Overdue.
+- 61–90 Days Overdue.
+- More Than 90 Days Overdue.
+
+Calculate overdue days from the contractual due date, not simply the invoice creation date.
+
+Provide a bar or aging chart with amounts and percentages.
+
+### Customer Credit Intelligence
+
+Show a ranked table of wholesale customer exposure:
+
+- Customer Name.
+- Total Outstanding.
+- Available Credit Limit.
+- Credit Limit Utilization.
+- Overdue Amount.
+- Oldest Outstanding Invoice.
+- Last Payment Date.
+- Last Order Date.
+- Risk / Credit Status.
+
+Include the top wholesale customers by sales and by outstanding exposure.
+
+Display customer concentration, including what percentage of wholesale revenue and receivables comes from the largest customers.
+
+### Credit Control
+
+Support:
+- Configured customer credit limits.
+- Invoice due dates and payment terms.
+- Partial payment allocation.
+- Customer payment history.
+- Overdue collection tracking.
+- Credit-limit breach warnings.
+- Orders placed on credit hold.
+- Owner approval of credit exceptions.
+- Bad-debt provision and write-off reporting once implemented.
+
+A customer exceeding the credit limit should generate an actionable alert.
+
+Do not automatically classify an unpaid courier COD order as customer trade credit.
+
+### Critical Customer A/R Rule
+
+The existing CustomersView calculates outstanding due by subtracting completed payments from the full order total. This can include money still expected from courier COD.
+
+Do not use that calculation as authoritative customer receivables.
+
+Customer Trade A/R must only include properly identified customer credit balances.
+
+Keep the following separate:
+- Customer Trade A/R.
+- Courier COD Receivable.
+- Unapplied Customer Advances.
+
+Anonymous walk-in customers must not be assigned normal wholesale credit exposure.
+
+---
+
+# PART 7 — SUPPLIER PAYABLES AND PURCHASING
+
+Treat supplier credit as a major business-management requirement.
+
+Create a dedicated Supplier Payables & Purchasing section.
+
+### Supplier Payables
+
+Display:
+- Total Supplier Trade Payables.
+- Amount Due Within 7 Days.
+- Amount Due Within 30 Days.
+- Total Overdue Payables.
+- Supplier Advances.
+- Outstanding Purchase Commitments.
+
+### Supplier Aging
+
+Use individual supplier invoices and actual contractual due dates.
+
+Use the same aging buckets as customer receivables:
+
+- Not Yet Due.
+- 1–30 Days Overdue.
+- 31–60 Days Overdue.
+- 61–90 Days Overdue.
+- More Than 90 Days Overdue.
+
+Show supplier-level outstanding balances, payment terms, currency, invoice due dates and payment history.
+
+### Supplier Concentration
+
+Show:
+- Top suppliers by purchase value.
+- Percentage of purchasing dependent on each supplier.
+- Outstanding payables by supplier.
+- Future payment commitments.
+- Foreign-currency exposure.
+- Supplier advances.
+- Purchase order commitments.
+
+Highlight excessive dependency on a single supplier.
+
+### Supplier Payment Commitments
+
+Track:
+- Full advance payments.
+- Partial advance payments.
+- 50/50 arrangements.
+- Balance payments on shipping documents or goods receipt.
+- Net payment terms.
+- Due dates and overdue invoices.
+- Post-dated cheque obligations when the cheque register exists.
+
+IMPORTANT ACCOUNTING DISTINCTION:
+
+Supplier advances are prepayments and must be shown separately from supplier trade payables.
+
+A purchase order is not automatically a posted supplier liability. Use actual supplier invoices, recognized accruals and the approved accounting treatment.
+
+Do not treat an advance payment as an overdue payable merely because a purchase order still has an unpaid balance.
+
+---
+
+# PART 8 — IMPORTS, LANDED COST AND FOREIGN CURRENCY
+
+Mirage purchases perfume products from overseas suppliers, particularly the UAE.
+
+Include an Import & Landed Cost overview.
+
+### Import Exposure
+
+Show:
+- Open import purchase orders.
+- Total committed purchase value.
+- Goods in transit.
+- Shipped but not received.
+- Expected arrival dates.
+- Customs clearance pending.
+- Supplier advances.
+- Remaining supplier balances.
+
+### Foreign Currency Exposure
+
+Support:
+- AED.
+- USD.
+- BDT.
+- Other configured currencies.
+
+Display:
+- Original foreign-currency payable.
+- Recorded exchange rate.
+- BDT equivalent.
+- Outstanding amount by currency.
+- Exchange-rate changes.
+- Realized and unrealized FX gain/loss where supported by accounting records.
+
+Do not display BDT-only foreign payables when the original currency and FX exposure are relevant.
+
+### Landed Cost Analysis
+
+Break down import costs into:
+
+- Product purchase cost.
+- Freight.
+- Customs Duty.
+- Supplementary Duty.
+- VAT.
+- Advance Income Tax.
+- Advance Tax.
+- Regulatory Duty where applicable.
+- Clearing and forwarding charges.
+- Bank and foreign exchange charges.
+- Other approved import costs.
+
+Allocate landed costs to inventory using a documented, configurable costing policy.
+
+Use actual customs assessments, HS classification, applicable financial-year tariff, SRO rules and accountant/C&F-approved rates.
+
+Do not hardcode general tax percentages into the dashboard.
+
+Display:
+- Total landed import cost.
+- Average landed cost per unit.
+- Imported inventory cost.
+- Pending landed-cost allocation.
+- Import cost changes over time.
+
+Do not silently change historical inventory costs when tax rates or FX rates change.
+
+---
+
+# PART 9 — COURIER AND COD FINANCIAL CONTROL
+
+Create a dedicated Courier & COD Settlement section.
+
+This must follow the future-proof, courier-agnostic architecture.
+
+Support:
+- Steadfast.
+- Pathao.
+- RedX.
+- Additional providers later.
+
+Do not create separate accounting calculations for each courier.
+
+### Courier Overview
+
+Display:
+- Parcels booked.
+- Parcels delivered.
+- Parcels in transit.
+- Failed delivery attempts.
+- RTO parcels.
+- Delivery success rate.
+- RTO rate.
+- COD collected but not remitted.
+- Expected courier payout.
+- Actual courier payout.
+- Settlement variance.
+- Overdue courier settlements.
+
+Show comparisons by courier and sales channel.
+
+### Courier Settlement Breakdown
+
+For each provider, show:
+
+- Gross COD collected.
+- Actual delivery charges.
+- COD service fees.
+- VAT and tax.
+- Return / RTO fees.
+- Other adjustments.
+- Expected net payout.
+- Actual payout received.
+- Settlement difference.
+- Settlement age.
+- Last settlement date.
+
+Include a courier receivable aging chart:
+
+- 0–3 Days.
+- 4–7 Days.
+- 8–14 Days.
+- More Than 14 Days.
+
+Use actual provider-specific expected settlement dates and verified settlement schedules.
+
+Weekend and public-holiday delays must be considered where the provider's actual agreement requires them.
+
+### COD Accounting Rule
+
+COD is not an actual cash or payment-account receipt when the courier merely collects it.
+
+Show separate concepts:
+
+- Customer advance or prepayment.
+- COD collection pending remittance.
+- Courier deductions.
+- Net courier settlement.
+- Actual bank/MFS receipt.
+
+Do not include COD pending in the payment-method donut as though Mirage already received the money.
+
+### Failed Delivery Analysis
+
+Show failed delivery and RTO rate by:
+- Courier.
+- Sales channel.
+- Retail versus wholesale.
+- City/zone where available.
+
+Track the financial cost of failed deliveries, including courier charges and applicable return fees.
+
+Link all settlement exceptions to the existing Financial Reconciliation module.
+
+---
+
+# PART 10 — CASH FLOW, LIQUIDITY AND WORKING CAPITAL
+
+Create a Cash Flow & Working Capital section.
+
+### Current Liquidity
+
+Show:
+- Cash in hand.
+- Bank balances.
+- MFS balances.
+- Verified available cash and bank position.
+- Restricted or pending balances separately.
+
+### Cash Flow
+
+Show:
+- Actual cash inflows.
+- Actual cash outflows.
+- Net cash movement.
+- Operating cash flow.
+- Investing and financing movements when classified.
+- Cash flow trend.
+
+### Cash Forecast
+
+Where the underlying dates and payment obligations are reliable, provide:
+
+- Expected customer collections.
+- Expected courier payouts.
+- Supplier invoices due.
+- Scheduled supplier advances.
+- Payroll obligations.
+- Approved recurring expenses.
+- Purchase commitments.
+- Expected operating cash position.
+
+Clearly separate actual money from forecast money.
+
+Do not treat an unconfirmed order or unverified courier payout as guaranteed cash.
+
+### Working Capital Metrics
+
+Display when sufficient reliable accounting data exists:
+
+- DSO — Days Sales Outstanding.
+- DIO — Days Inventory Outstanding.
+- DPO — Days Payable Outstanding.
+- CCC — Cash Conversion Cycle.
+- Current Ratio.
+- Quick Ratio.
+
+Use consistent accounting periods and clearly documented formulas.
+
+Suggested formula conventions:
+
+DSO = Average Trade Receivables / Net Credit Sales × Days in Period.
+
+DIO = Average Inventory at Cost / COGS × Days in Period.
+
+DPO = Average Trade Payables / Eligible Credit Purchases × Days in Period.
+
+CCC = DIO + DSO − DPO.
+
+Exclude courier COD from customer trade receivables.
+
+Do not estimate credit sales by subtracting all customer payments from total sales.
+
+Do not calculate or show these ratios with unreliable source data. Show Not Available or Data Incomplete instead.
+
+---
+
+# PART 11 — EXPENSES, MARGINS AND MARKETING
+
+Create an Expense & Profitability section.
+
+### Operating Expense Breakdown
+
+Track actual posted expenses by category, including:
+
+- Salaries.
+- Rent.
+- Utilities.
+- Office expenses.
+- Marketing and advertising.
+- Courier expenses.
+- Packaging.
+- Repairs and maintenance.
+- Other operating expenses.
+
+Use a donut chart for expense composition and a trend chart for expenses over time.
+
+### Profit Analysis
+
+Display:
+- Gross Profit.
+- Gross Margin.
+- Operating Expenses.
+- Operating Profit.
+- Net Profit.
+- Net Profit Margin.
+
+Clearly distinguish cost of goods sold from operating expenses.
+
+Do not deduct courier expenses twice if they are already included in the selected P&L calculation.
+
+### Advertising and Channel Performance
+
+Where actual marketing spend is recorded and attributed to channels, display:
+- Advertising spend.
+- Attributed sales.
+- ROAS.
+- Cost per order.
+- Channel contribution margin.
+
+Do not calculate ROAS without valid campaign attribution.
+
+### Budget Comparison
+
+When budgets are configured, display:
+- Actual versus budgeted revenue.
+- Actual versus budgeted expenses.
+- Actual versus target gross margin.
+- Variance amount and percentage.
+
+Do not invent budgets or targets.
+
+---
+
+# PART 12 — INVENTORY AND PERFUME BUSINESS INTELLIGENCE
+
+Inventory is one of Mirage's largest investments. Give it a dedicated section.
+
+### Inventory Financial Position
+
+Show:
+- Total inventory value at cost.
+- Stock value by warehouse.
+- Available stock.
+- Reserved stock.
+- Tester inventory.
+- Damaged inventory.
+- Stock adjustment differences.
+
+Use the existing warehouse model and cost snapshots.
+
+Verify the actual inventory valuation policy before describing a figure as FIFO or weighted average. The project contains average-cost fields, but the approved financial valuation policy must be confirmed.
+
+### Inventory Health
+
+Show:
+- Healthy stock.
+- Below reorder level.
+- Out of stock.
+- Overstocked products.
+- Slow-moving stock.
+- Non-moving stock.
+
+For slow-moving and non-moving products, show their financial value, not just SKU counts.
+
+### Perfume-Specific Stock Control
+
+Use actual batch and product records to monitor:
+- Batch codes.
+- Manufacturing dates.
+- Expiry dates.
+- Near-expiry products.
+- Expired stock.
+- Testers.
+- Samples.
+- Damaged stock.
+- Inventory count variance.
+- Decant or conversion losses, where recorded.
+
+Display expiry risk by quantity and inventory value.
+
+### Inventory Performance
+
+Include:
+- Inventory turnover.
+- Stockout rate.
+- Reorder exposure.
+- Sell-through rate.
+- Top products by units sold.
+- Top products by gross profit.
+- Low-margin products.
+- Slow-moving capital exposure.
+
+Do not mix tester stock with normal sellable inventory.
+
+---
+
+# PART 13 — CUSTOMER AND SUPPLIER INTELLIGENCE
+
+Create dedicated intelligence panels.
+
+### Customer Intelligence
+
+Show:
+- New versus returning customers.
+- Retail and wholesale customer segments.
+- VIP customer contribution.
+- Lifetime customer value.
+- Average purchase frequency.
+- Average collection time.
+- Customer credit exposure.
+- Risk and RTO history.
+- Top customers by revenue and gross profit.
+
+Keep customer value and credit/delivery risk separate.
+
+### Wholesale Account Management
+
+Where the data exists, display:
+- Account manager.
+- Wholesale order frequency.
+- Customer retention.
+- Quotation-to-order conversion.
+- Average discount.
+- Outstanding credit.
+- Credit-limit utilization.
+- Risk-adjusted contribution margin when the necessary costs are available.
+
+Messenger-originated wholesale sales should be identifiable without changing their original channel.
+
+### Supplier Intelligence
+
+Show:
+- Top suppliers by purchase value.
+- Outstanding balance per supplier.
+- Supplier concentration.
+- Payment performance.
+- Average procurement lead time.
+- Purchase price changes.
+- Foreign currency exposure.
+- Goods-in-transit exposure.
+
+---
+
+# PART 14 — SALES SEASONALITY AND BUSINESS GROWTH
+
+Provide a deeper analytics section for long-term decisions.
+
+Include:
+- Monthly sales trend.
+- Retail versus wholesale trend.
+- Gross-profit trend.
+- Customer growth.
+- Returning customer contribution.
+- Purchase trend.
+- Inventory turnover trend.
+- Supplier concentration trend.
+- Year-over-year comparisons.
+
+Where sufficient historical data exists, annotate configurable business periods such as Eid, wedding season, Ramadan and other relevant trading periods.
+
+Do not assume calendar events explain a sales increase without actual historical evidence.
+
+### All-Time Analytics
+
+Keep All Time as an optional selection in detailed Sales Analytics and Business History.
+
+Use it for:
+- Lifetime sales.
+- Lifetime order count.
+- Historical customer value.
+- Cumulative business growth.
+- Historical top customers and products.
+
+Do not use All Time as a normal profitability comparison or as a substitute for a properly selected financial reporting period.
+
+---
+
+# PART 15 — CHARTS AND DATA VISUALIZATION
+
+Use the existing Mirage chart components where appropriate or the charting library already installed in the project.
+
+Inspect the existing chart architecture before introducing dependencies.
+
+Do not add multiple chart libraries.
+
+Use chart types according to the information:
+
+### Donut Charts
+
+Use circular charts for a small number of meaningful composition categories:
+
+1. Sales channel mix — Walk-in versus Messenger.
+2. Sales segment mix — Retail versus Wholesale.
+3. Actual payment method mix — Cash, bKash, Nagad, Bank, Card and configured methods.
+4. Expense category mix.
+5. Inventory health composition.
+6. Courier settlement status composition, when meaningful.
+
+COD pending must not be represented as an amount already received through a payment method.
+
+Every donut chart must:
+- Display the total in its center.
+- Show a clear legend.
+- Display amount and percentage.
+- Use clear labels.
+- Support tooltips.
+- Remain readable at smaller sizes.
+
+Do not use donut charts for every metric.
+
+### Line Charts
+
+Use for:
+- Net sales over time.
+- Gross profit over time.
+- Net profit over time.
+- Cash flow trend.
+- Wholesale and retail performance over time.
+
+### Bar Charts
+
+Use for:
+- Top products.
+- Top customers.
+- Top suppliers.
+- Expenses by category.
+- Customer and supplier overdue aging.
+- Courier provider performance.
+- Credit exposure.
+- Sales by channel comparison.
+
+Use stacked bars where comparison across periods is useful.
+
+### Chart Integrity
+
+- All chart values must come from real backend aggregations.
+- Totals and percentages must reconcile.
+- Do not mix BDT and foreign currencies without explicit conversion.
+- Use consistent time intervals.
+- Provide empty states where there is no data.
+- Do not fabricate points to make charts look populated.
+
+---
+
+# PART 16 — FINANCIAL DATA TRUST AND ACCOUNTING INTEGRITY
+
+This is a mandatory part of the Owner Dashboard.
+
+Create a compact Financial Data Integrity panel showing whether important subledgers agree with their General Ledger control accounts.
+
+Monitor:
+
+- Customer Trade A/R versus A/R control account.
+- Supplier Trade A/P versus A/P control account.
+- Courier Clearing versus courier subledger.
+- Cash and bank account balances.
+- Customer advance liability.
+- Supplier advance asset.
+- Inventory valuation versus inventory control account.
+- Journal debit and credit balance.
+- Pending or failed accounting postings.
+- Last successful reconciliation time.
+- Data freshness for each major dashboard source.
+
+Use clear statuses:
+- Reconciled.
+- Pending.
+- Mismatch.
+- Incomplete.
+- Data Unavailable.
+
+When a source is not reconciled, warn the Owner and mark the affected KPI accordingly.
+
+Do not display an unreliable figure as an authoritative financial number.
+
+Where data is missing, explicitly indicate which underlying module or field must be completed.
+
+Do not use fake numbers, default fallback values or demo fixtures in production.
+
+### Source-of-Truth Rules
+
+- Profit and loss figures come from the authoritative accounting reports.
+- Cash balances come from verified payment accounts and the General Ledger.
+- Customer receivables come from the customer invoice/payment subledger reconciled with A/R control.
+- Supplier payables come from vendor invoices/payment records reconciled with A/P control.
+- Courier clearing comes from normalized courier shipment and settlement records.
+- Inventory valuation comes from the existing approved inventory valuation method.
+- Sales analytics come from actual order and invoice records with proper cancellation, return and discount treatment.
+
+Do not independently recalculate financial truth inside React components.
+
+---
+
+# PART 17 — BACKEND AND IMPLEMENTATION ARCHITECTURE
+
+Use the existing modular ERP architecture.
+
+Before implementation, inspect:
+
+- Current DashboardView.tsx.
+- Existing MirageDonutChart and line-chart components.
+- Existing API architecture.
+- Chart of Accounts and journal engine.
+- Financial Reports.
+- Payment Accounts.
+- Payables and Receivables.
+- Orders and wholesale data.
+- Customers and credit data.
+- Suppliers and purchase orders.
+- Courier booking and settlement batches.
+- Inventory and warehouse records.
+- Existing role and permission checks.
+
+### Dashboard Data Service
+
+Create a dedicated backend Owner Dashboard aggregation service.
+
+The frontend should consume typed, structured dashboard data from this service.
+
+Do not fetch massive datasets and calculate all financial KPIs in the browser.
+
+The aggregation service must:
+- Reuse existing financial and operational services.
+- Apply consistent reporting-period filters.
+- Separate period flows from point-in-time balances.
+- Use server-side aggregation.
+- Include source timestamps.
+- Expose metric definitions and data-readiness status where needed.
+- Respect owner-only authorization.
+
+Do not duplicate accounting formulas in several frontend widgets.
+
+### Performance
+
+- Avoid unnecessary repeated API calls.
+- Reuse cached or aggregated data where appropriate.
+- Refresh relevant snapshots after financial or operational updates.
+- Avoid blocking the complete dashboard while one non-critical widget loads.
+- Use loading skeletons and independent widget error states.
+- Keep charts responsive when the dashboard width changes.
+
+### Scope Control
+
+This is an Owner Dashboard task.
+
+Do not silently rewrite the accounting engine, supplier module, payment system or courier architecture as part of dashboard styling.
+
+If a metric requires a missing accounting field, invoice due date, credit limit, allocation record, supplier advance record or settlement event:
+
+1. Identify the missing source.
+2. Mark the metric as unavailable or not reconciled.
+3. Document the data-model prerequisite.
+4. Reuse existing records where possible.
+5. Do not invent or approximate the figure.
+
+Do not change journal-posting behavior merely to make a dashboard KPI populate.
+
+---
+
+# PART 18 — VISUAL DESIGN SYSTEM AND USER EXPERIENCE
+
+The dashboard must look like a mature enterprise ERP.
+
+Use the existing Mirage design system instead of inventing a new visual identity.
+
+### Typography
+
+Use the project's existing dynamic font-family token:
+
+- Inter as the current default.
+- System sans-serif fallbacks.
+- Respect the user's configured application font.
+
+Recommended sizes:
+
+- Main dashboard heading: 24–26px.
+- Section headings: 16–18px.
+- KPI values: 24–30px.
+- Card labels: 12–13px.
+- Body text: 13–14px.
+- Secondary information: 11–12px.
+- Table text: 12–13px.
+
+Do not use tiny 8px or 9px labels.
+
+Use tabular numerals for currency, counts and percentages so figures align consistently.
+
+Use normal font weights for secondary information and clear semibold/bold hierarchy for important figures.
+
+### Colors
+
+Follow the existing CSS design tokens in src/index.css.
+
+Use the established Mirage visual identity:
+
+- Primary navy: #16324F.
+- Secondary gold: #B8860B.
+- Primary background: existing surface token.
+- Secondary background: existing surface-sunken token.
+- Primary text: existing text token.
+- Muted text: existing text-secondary/text-muted tokens.
+- Borders: existing border token.
+
+Use semantic status colors consistently:
+
+- Green for verified positive conditions.
+- Amber for warnings and pending actions.
+- Red for errors, overdue conditions and verified risks.
+- Blue/navy for neutral information.
+
+Do not color every card differently.
+
+Do not use unusual colors that reduce readability or excessive gradients.
+
+Support both existing light and dark themes through CSS variables. Do not hardcode a separate light-only palette.
+
+### Cards and Layout
+
+- Use a responsive 12-column desktop grid.
+- Use four-column or three-column arrangements for important KPI cards, depending on available width.
+- Use two-column layouts for secondary panels where appropriate.
+- Use consistent 14–16px gaps.
+- Use 10–12px card corner radii.
+- Use subtle 1px borders and minimal shadows.
+- Avoid oversized card heights.
+- Avoid unnecessary decorative icons.
+- Avoid unnecessary helper text.
+
+The content must use the available dashboard workspace width without arbitrary max-width restrictions.
+
+On smaller screens:
+- Stack sections intelligently.
+- Allow KPI cards to adapt to available width.
+- Keep charts readable.
+- Use scrollable data tables where necessary.
+- Do not force the complete desktop grid onto mobile.
+
+### Visual Hierarchy
+
+The first screen should prioritize:
+
+1. Owner Action Center.
+2. Executive KPI summary.
+3. Available cash and financial position.
+4. Customer and supplier credit exposure.
+5. Sales and wholesale performance.
+
+The remaining deep-analysis sections should follow below or be accessible through clear section navigation.
+
+Do not make every widget visually equally important.
+
+### Interaction
+
+- KPI cards should open relevant detail reports.
+- Donut segments should support useful filtering or navigation.
+- Chart tooltips should show exact values.
+- Tables should support sorting where useful.
+- Alerts should open the relevant operational record or module.
+- Period selection should update all applicable period-based widgets consistently.
+- Balance widgets must remain independent of the selected sales reporting period.
+- Preserve user-selected dashboard preferences where appropriate.
+
+---
+
+# PART 19 — ACCEPTANCE TESTS
+
+Do not declare completion until the following are verified.
+
+1. Owner-only dashboard access is enforced by the backend.
+2. No hard-coded production KPI values or demo fallback records remain.
+3. This Month is the default reporting period.
+4. All Time is available only in deeper historical analytics.
+5. Sales Channel and Retail/Wholesale segment are analyzed separately.
+6. Messenger Wholesale orders are not incorrectly classified as a new channel.
+7. Sales and profit totals match the authoritative accounting reports.
+8. Cash balances match verified payment account balances.
+9. Customer trade receivables exclude pending courier COD.
+10. Customer advances are separate from trade receivables.
+11. Supplier advances are separate from trade payables.
+12. Supplier aging uses actual invoice due dates.
+13. Customer aging uses actual invoice due dates.
+14. Courier gross COD, deductions, net payout and received payout reconcile.
+15. Inventory valuation matches the approved valuation records.
+16. All chart values reconcile with their displayed totals.
+17. Time filters do not change point-in-time balance KPIs.
+18. Missing or unreconciled data is visibly identified.
+19. Data freshness is shown.
+20. All widgets remain responsive in existing light and dark themes.
+21. Existing ERP workflows and employee dashboards remain unaffected.
+22. All monetary values use consistent BDT formatting unless foreign currency is explicitly displayed.
+
+### FINAL EXPECTATION
+
+The Owner should be able to open Mirage ERP and immediately answer:
+
+- How much did we sell?
+- How much profit did we actually make?
+- How much cash and bank money do we have?
+- How much do customers owe us?
+- How much do we owe suppliers?
+- How much money is tied up in courier COD?
+- How much have we invested in inventory?
+- Which wholesale customers carry the most credit exposure?
+- Which suppliers require payment?
+- Are our imported products and landed costs under control?
+- Which products are slow-moving, expiring or out of stock?
+- Which expenses are reducing profitability?
+- What needs the Owner's attention today?
+
+The dashboard should be comprehensive in information but disciplined in presentation.
+
+Prioritize financial accuracy, clear business intelligence, useful comparisons and actionable decisions over decorative charts.
+
+Inspect the current implementation, prepare the required data-source mapping, and implement the dashboard using the existing ERP architecture. Document any missing accounting foundations rather than manufacturing values to fill the gaps.

@@ -1,0 +1,8 @@
+{
+  "name": "Mirage Perfume ERP",
+  "description": "Internal ERP for Mirage Perfume — inventory, stock reservation, Messenger & walk-in orders, accounting journal, barcode management, and role-based access.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
